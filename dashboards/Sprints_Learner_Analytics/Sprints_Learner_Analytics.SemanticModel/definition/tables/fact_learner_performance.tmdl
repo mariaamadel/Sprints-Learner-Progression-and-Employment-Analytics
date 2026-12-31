@@ -1,0 +1,132 @@
+table fact_learner_performance
+	lineageTag: 50000000-0000-0000-0000-000000000001
+
+	measure 'Learners' = COUNTROWS ( fact_learner_performance )
+		formatString: #,0
+		lineageTag: 60000000-0000-0000-0000-000000000001
+
+	measure 'Avg Readiness' = AVERAGE ( fact_learner_performance[readiness_score] )
+		formatString: 0.0
+		lineageTag: 60000000-0000-0000-0000-000000000002
+
+	measure 'Avg Attendance %' = AVERAGE ( fact_learner_performance[attendance_rate] ) / 100
+		formatString: 0.0%
+		lineageTag: 60000000-0000-0000-0000-000000000003
+
+	measure 'At Risk Learners' = CALCULATE ( [Learners], NOT ISBLANK ( fact_learner_performance[risk_reason] ) )
+		formatString: #,0
+		lineageTag: 60000000-0000-0000-0000-000000000004
+
+	measure 'At Risk %' = DIVIDE ( [At Risk Learners], [Learners] )
+		formatString: 0.0%
+		lineageTag: 60000000-0000-0000-0000-000000000005
+
+	measure 'Matched Learners' = CALCULATE ( [Learners], fact_learner_performance[match_status] = "Matched" )
+		formatString: #,0
+		lineageTag: 60000000-0000-0000-0000-000000000006
+
+	measure 'Placement Rate %' = DIVIDE ( [Matched Learners], [Learners] )
+		formatString: 0.0%
+		lineageTag: 60000000-0000-0000-0000-000000000007
+
+	column performance_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000001
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column learner_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000002
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000003
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000004
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column assignment_score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 70000000-0000-0000-0000-000000000005
+		summarizeBy: average
+		annotation SummarizationSetBy = Automatic
+
+	column quiz_score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 70000000-0000-0000-0000-000000000006
+		summarizeBy: average
+		annotation SummarizationSetBy = Automatic
+
+	column attendance_rate
+		dataType: double
+		formatString: 0.0
+		lineageTag: 70000000-0000-0000-0000-000000000007
+		summarizeBy: average
+		annotation SummarizationSetBy = Automatic
+
+	column engagement_minutes
+		dataType: double
+		formatString: #,0
+		lineageTag: 70000000-0000-0000-0000-000000000008
+		summarizeBy: average
+		annotation SummarizationSetBy = Automatic
+
+	column readiness_score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 70000000-0000-0000-0000-000000000009
+		summarizeBy: average
+		annotation SummarizationSetBy = Automatic
+
+	column study_group
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-00000000000a
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column match_status
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-00000000000b
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column employer
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-00000000000c
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column risk_reason
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-00000000000d
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_learner_performance = m
+		mode: import
+		source = ```
+				let
+				    Source = Sqlite.Database("data/sprints_analytics.db"),
+				    fact_learner_performance = Source{[Schema="",Item="fact_learner_performance"]}[Data]
+				in
+				    fact_learner_performance
+				```

@@ -1,0 +1,45 @@
+table dim_cohorts
+	lineageTag: 50000000-0000-0000-0000-000000000003
+
+	column cohort_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000201
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_id
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-000000000202
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-000000000203
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column programme
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-000000000204
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column start_month
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-000000000205
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_cohorts = m
+		mode: import
+		source = ```
+				let
+				    Source = Sqlite.Database("data/sprints_analytics.db"),
+				    dim_cohorts = Source{[Schema="",Item="dim_cohorts"]}[Data]
+				in
+				    dim_cohorts
+				```

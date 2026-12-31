@@ -1,0 +1,49 @@
+table dim_dates
+	lineageTag: 50000000-0000-0000-0000-000000000004
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000301
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 70000000-0000-0000-0000-000000000302
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000303
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000304
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-000000000305
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_dates = m
+		mode: import
+		source = ```
+				let
+				    Source = Sqlite.Database("data/sprints_analytics.db"),
+				    dim_dates = Source{[Schema="",Item="dim_dates"]}[Data]
+				in
+				    dim_dates
+				```

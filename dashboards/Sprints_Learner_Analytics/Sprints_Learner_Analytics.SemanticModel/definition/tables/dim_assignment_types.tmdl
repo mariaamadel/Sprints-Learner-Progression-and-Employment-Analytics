@@ -1,0 +1,34 @@
+table dim_assignment_types
+	lineageTag: 50000000-0000-0000-0000-000000000005
+
+	column type_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000401
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column type_name
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-000000000402
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column weight_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 70000000-0000-0000-0000-000000000403
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_assignment_types = m
+		mode: import
+		source = ```
+				let
+				    Source = Sqlite.Database("data/sprints_analytics.db"),
+				    dim_assignment_types = Source{[Schema="",Item="dim_assignment_types"]}[Data]
+				in
+				    dim_assignment_types
+				```

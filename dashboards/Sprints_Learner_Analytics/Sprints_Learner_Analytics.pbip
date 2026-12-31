@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "artifacts": [
+    { "report": { "path": "Sprints_Learner_Analytics.Report" } },
+    { "semanticModel": { "path": "Sprints_Learner_Analytics.SemanticModel" } }
+  ],
+  "settings": { "enableAutoRecovery": true }
+}

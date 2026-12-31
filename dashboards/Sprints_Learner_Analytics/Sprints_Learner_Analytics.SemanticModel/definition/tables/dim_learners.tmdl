@@ -1,0 +1,27 @@
+table dim_learners
+	lineageTag: 50000000-0000-0000-0000-000000000002
+
+	column learner_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 70000000-0000-0000-0000-000000000101
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	column learner_id
+		dataType: string
+		lineageTag: 70000000-0000-0000-0000-000000000102
+		summarizeBy: none
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_learners = m
+		mode: import
+		source = ```
+				let
+				    Source = Sqlite.Database("data/sprints_analytics.db"),
+				    dim_learners = Source{[Schema="",Item="dim_learners"]}[Data]
+				in
+				    dim_learners
+				```

@@ -1,0 +1,11 @@
+relationship 80000000-0000-0000-0000-000000000001
+	fromColumn: fact_learner_performance.learner_key
+	toColumn: dim_learners.learner_key
+
+relationship 80000000-0000-0000-0000-000000000002
+	fromColumn: fact_learner_performance.cohort_key
+	toColumn: dim_cohorts.cohort_key
+
+relationship 80000000-0000-0000-0000-000000000003
+	fromColumn: fact_learner_performance.date_key
+	toColumn: dim_dates.date_key

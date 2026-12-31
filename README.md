@@ -18,6 +18,7 @@ turns those exports into a queryable system.
 | `dashboards/sprints_tactical_dashboard.xlsx` | The internal tactical view for the Success Team: cohort KPIs with conditional formatting and a chart, plus a 500-row at-risk triage list. |
 | `docs/sprints_methodology_report.pdf` | The written report: problem, approach, the scoring algorithm and its precedence, the star schema, findings and limitations. |
 | `docs/sprints_final_presentation.pptx` | The 8-slide deck for Sprints management. |
+| `dashboards/Sprints_Learner_Analytics/` | The Power BI Project (PBIP): the semantic model in TMDL over the SQLite star schema - five tables, three relationships, the seven DAX measures - plus a report definition stub. Open `Sprints_Learner_Analytics.pbip` in Power BI Desktop. |
 
 ## How to run it
 
@@ -61,10 +62,14 @@ sqlite3 data/sprints_analytics.db < src/sql_queries.sql
 readiness 77.7. Cohort averages sit between 77.2 and 78.2, so the useful differences are inside a cohort, not
 between cohorts - which is why the at-risk list, not the cohort average, is the operational tool.
 
-## Not included
+## The Power BI deliverable
 
-* **`sprints_executive_dashboard.pbix`** - the Power BI binary can only be produced by Power BI Desktop, and a
-  fabricated one would fail to open. The star schema, the DAX-ready measures and the report design are all
-  described in the methodology report so it can be built in Desktop in about half an hour.
-* **The 3-5 minute recorded demo** - a screen recording of the pipeline running and the dashboard being used.
-  It has to be recorded on a machine, so it is not in this package.
+`sprints_executive_dashboard.pbix` is **not** included. That binary can only be produced by Power BI Desktop,
+and a fabricated one would fail to open for the reviewer. The PBIP folder in `dashboards/` is the open,
+text-based equivalent: Desktop opens `Sprints_Learner_Analytics.pbip` directly, the model is fully defined in
+TMDL against the SQLite file (five tables, three relationships, seven measures including `Avg Readiness`,
+`At Risk %` and `Placement Rate %`), and the report page is built from the design in the methodology report.
+The TMDL was hand-authored rather than exported from Desktop, so it is complete and readable but has not been
+verified to open cleanly.
+
+The 3-5 minute recorded walkthrough is **provided separately**, not omitted.
